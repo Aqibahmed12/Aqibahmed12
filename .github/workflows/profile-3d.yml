@@ -1,0 +1,24 @@
+name: Generate 3D Contribution Profile
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate 3D contribution profile
+        uses: yoshi-kun/profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: Aqibahmed12
+        with:
+          output_dir: profile-3d-contrib
